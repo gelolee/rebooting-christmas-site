@@ -148,6 +148,7 @@
   .elf .label { color: var(--teal); margin-bottom: 8px; }
   .elf-msg { font-size: clamp(15px, 1.15vw, 22px); line-height: 1.4; min-height: 2.8em; }
   .cursor { color: var(--gold); animation: blink 1s steps(1) infinite; }
+  .cursor.typing { animation: none; opacity: 1; }
   @keyframes blink { 50% { opacity: 0; } }
 
   /* ---------- Footer ---------- */
@@ -332,7 +333,7 @@
   tick();
   setInterval(tick, 1000);
 
-  // ---------- AI Elf messages (rotate every 6 seconds) ----------
+  // ---------- AI Elf messages (typewriter: type, pause, backspace, next) ----------
   var messages = [
     'Generating holiday cheer... 100% complete.',
     'Fun fact: this decor used to be LAN cables, A3 plots and boxes.',
@@ -341,11 +342,42 @@
     'Before the break: unplug your chargers. The planet says thanks.',
     'Reduce. Reuse. Reboot. Merry Christmas, ASYA!'
   ];
+  var elfText = document.getElementById('elf-text');
+  var elfCursor = document.querySelector('.elf .cursor');
+  var TYPE_MS = 45, ERASE_MS = 22, HOLD_MS = 2600, GAP_MS = 450;
   var msgIndex = 0;
-  setInterval(function () {
-    msgIndex = (msgIndex + 1) % messages.length;
-    document.getElementById('elf-text').textContent = messages[msgIndex];
-  }, 6000);
+
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    // No typing animation: just swap whole messages.
+    setInterval(function () {
+      msgIndex = (msgIndex + 1) % messages.length;
+      elfText.textContent = messages[msgIndex];
+    }, 6000);
+  } else {
+    var typeMsg = function (msg, i) {
+      elfCursor.classList.add('typing');
+      elfText.textContent = msg.slice(0, i);
+      if (i < msg.length) {
+        setTimeout(function () { typeMsg(msg, i + 1); }, TYPE_MS);
+      } else {
+        elfCursor.classList.remove('typing');
+        setTimeout(function () { eraseMsg(msg, msg.length); }, HOLD_MS);
+      }
+    };
+    var eraseMsg = function (msg, i) {
+      elfCursor.classList.add('typing');
+      elfText.textContent = msg.slice(0, i);
+      if (i > 0) {
+        setTimeout(function () { eraseMsg(msg, i - 1); }, ERASE_MS);
+      } else {
+        elfCursor.classList.remove('typing');
+        msgIndex = (msgIndex + 1) % messages.length;
+        setTimeout(function () { typeMsg(messages[msgIndex], 1); }, GAP_MS);
+      }
+    };
+    elfText.textContent = '';
+    setTimeout(function () { typeMsg(messages[msgIndex], 1); }, GAP_MS);
+  }
 </script>
 </body>
 </html>
