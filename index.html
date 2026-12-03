@@ -1,0 +1,351 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="author" content="Johanna Maree Macaspac">
+<meta name="description" content="ASYA IT Team — Rebooting Christmas: AI × Recycle Christmas Decor Challenge 2026">
+<title>Rebooting Christmas — ASYA IT Team</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ground: #0E2620;
+    --panel: #143329;
+    --kraft: #D8B98C;
+    --ink: #2A1E12;
+    --ivory: #F3E6CF;
+    --ivory-soft: #E6D6BC;
+    --gold: #F2B33D;
+    --teal: #5CC2B3;
+    --red: #D9574A;
+    --mono: 'JetBrains Mono', ui-monospace, monospace;
+    --sans: 'Bricolage Grotesque', system-ui, sans-serif;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; background: var(--ground); }
+  body {
+    color: var(--ivory);
+    font-family: var(--sans);
+    overflow-x: hidden;
+  }
+
+  /* ---------- Snow ---------- */
+  .snow { position: fixed; inset: 0; pointer-events: none; overflow: hidden; z-index: 0; }
+  .flake {
+    position: absolute; top: -20px; border-radius: 50%;
+    background: var(--ivory); opacity: .5;
+    animation: fall linear infinite;
+  }
+  @keyframes fall { from { transform: translateY(-20px); } to { transform: translateY(110vh); } }
+
+  /* ---------- Page ---------- */
+  .page {
+    position: relative; z-index: 1;
+    min-height: 100vh;
+    max-width: 1920px; margin: 0 auto;
+    padding: clamp(16px, 3vw, 48px) clamp(16px, 3.5vw, 64px);
+    display: flex; flex-direction: column;
+    gap: clamp(20px, 2.6vh, 28px);
+  }
+
+  header {
+    display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center;
+    gap: 8px 24px;
+    font-family: var(--mono); font-size: clamp(13px, 1.15vw, 22px); letter-spacing: .08em;
+  }
+  .brand { display: flex; align-items: center; gap: 12px; font-weight: 700; }
+  .brand::before {
+    content: ""; width: .65em; height: .65em; border-radius: 50%; background: var(--teal);
+  }
+  .event { color: var(--kraft); }
+
+  main {
+    flex: 1;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(320px, 640px);
+    align-items: center;
+    gap: clamp(28px, 3vw, 48px);
+  }
+
+  /* ---------- Hero ---------- */
+  .hero { display: flex; flex-direction: column; gap: clamp(14px, 1.6vw, 22px); }
+  .prompt { font-family: var(--mono); font-size: clamp(14px, 1.15vw, 22px); color: var(--teal); }
+  h1 {
+    margin: 0; font-weight: 800; letter-spacing: -.02em; line-height: .95;
+    font-size: clamp(56px, 6.7vw, 128px);
+  }
+  h1 span { color: var(--gold); }
+  .tagline {
+    margin: 0; max-width: 860px; line-height: 1.3; color: var(--ivory-soft);
+    font-size: clamp(18px, 1.8vw, 34px);
+  }
+  .countdown { margin-top: clamp(4px, 1vw, 20px); display: flex; flex-direction: column; gap: 12px; }
+  .label { font-family: var(--mono); font-size: clamp(12px, .95vw, 18px); letter-spacing: .12em; color: var(--kraft); }
+  .cd-grid {
+    display: grid; grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: clamp(8px, .9vw, 16px); max-width: 720px;
+  }
+  .cd-card {
+    background: var(--kraft); color: var(--ink); border-radius: 10px;
+    padding: clamp(10px, .9vw, 16px) 0 clamp(8px, .8vw, 14px);
+    display: flex; flex-direction: column; align-items: center; gap: 2px;
+    font-family: var(--mono);
+  }
+  .cd-num { font-size: clamp(30px, 3.4vw, 64px); font-weight: 700; line-height: 1; font-variant-numeric: tabular-nums; }
+  .cd-unit { font-size: clamp(10px, .85vw, 16px); letter-spacing: .14em; }
+
+  /* ---------- Tree ---------- */
+  .tree-col { display: flex; flex-direction: column; align-items: center; gap: 20px; }
+  .tree {
+    position: relative;
+    width: min(477px, 72vw);
+    aspect-ratio: 477 / 500;
+  }
+  .tree svg { position: absolute; left: 0; top: 12%; width: 100%; height: 88%; }
+
+  .star {
+    position: absolute; top: 0; left: 50%; transform: translateX(-50%);
+    width: 32.7%; aspect-ratio: 1; z-index: 2;
+  }
+  .star img {
+    width: 100%; height: 100%; display: block; border-radius: 50%;
+    object-fit: cover; object-position: center 20%;
+    border: 6px solid var(--gold); background: #fff;
+  }
+  .star-tag {
+    position: absolute; bottom: -10px; left: 50%; transform: translateX(-50%);
+    padding: 3px 12px; border-radius: 6px; white-space: nowrap;
+    background: var(--gold); color: var(--ground);
+    font-family: var(--mono); font-weight: 700; letter-spacing: .08em;
+    font-size: clamp(11px, 1vw, 16px); text-align: center;
+  }
+
+  .orn { position: absolute; width: 12.16%; aspect-ratio: 1; z-index: 1; }
+  .orn img {
+    width: 100%; height: 100%; display: block; border-radius: 50%;
+    object-fit: cover; object-position: center 25%;
+    border: 3px solid var(--gold); background: #fff;
+  }
+  .orn.red img { border-color: var(--red); }
+  .orn .name {
+    position: absolute; top: 50%; transform: translateY(-50%); white-space: nowrap;
+    font-family: var(--mono); font-weight: 700; letter-spacing: .06em; color: var(--ivory);
+    font-size: clamp(10px, .8vw, 15px);
+  }
+  .orn.l .name { right: calc(100% + 6px); }
+  .orn.r .name { left: calc(100% + 6px); }
+
+  .bulb  { animation: twinkle 2.4s ease-in-out infinite; }
+  .bulb2 { animation: twinkle 2.4s ease-in-out infinite; animation-delay: 1.2s; }
+  @keyframes twinkle { 0%, 100% { opacity: 1; } 50% { opacity: .35; } }
+
+  .elf {
+    width: 100%; padding: 18px 22px; border: 2px solid var(--teal); border-radius: 12px;
+    background: var(--panel); font-family: var(--mono);
+  }
+  .elf .label { color: var(--teal); margin-bottom: 8px; }
+  .elf-msg { font-size: clamp(15px, 1.15vw, 22px); line-height: 1.4; min-height: 2.8em; }
+  .cursor { color: var(--gold); animation: blink 1s steps(1) infinite; }
+  @keyframes blink { 50% { opacity: 0; } }
+
+  /* ---------- Footer ---------- */
+  footer {
+    display: flex; flex-wrap: wrap; align-items: center; gap: 20px 40px;
+    padding: clamp(16px, 1.2vw, 22px) clamp(18px, 1.7vw, 32px);
+    background: var(--kraft); color: var(--ink); border-radius: 14px;
+  }
+  .made-title { font-size: clamp(20px, 1.4vw, 26px); font-weight: 800; line-height: 1.1; width: 200px; }
+  .materials {
+    flex: 1 1 520px;
+    display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px 24px;
+    font-size: clamp(17px, 1.25vw, 24px); font-weight: 500;
+  }
+  .material { display: flex; align-items: center; gap: 14px; }
+  .material svg { flex: none; width: 44px; height: 44px; }
+  .stat {
+    display: flex; flex-direction: column; align-items: flex-end; gap: 2px;
+    padding-left: 32px; border-left: 2px solid var(--ink);
+  }
+  .stat-num { font-family: var(--mono); font-size: clamp(28px, 2.1vw, 40px); font-weight: 700; line-height: 1; }
+  .stat-sub { font-size: clamp(14px, .95vw, 18px); }
+
+  /* ---------- Responsive ---------- */
+  @media (max-width: 1100px) {
+    main { grid-template-columns: 1fr; }
+    .hero { align-items: center; text-align: center; }
+    .countdown { width: 100%; max-width: 720px; }
+    .cd-grid { width: 100%; }
+    .tree-col { max-width: 640px; width: 100%; margin: 0 auto; }
+  }
+  @media (max-width: 760px) {
+    .materials { grid-template-columns: 1fr; }
+    .made-title { width: auto; }
+    .stat { align-items: flex-start; padding-left: 0; padding-top: 16px; border-left: 0; border-top: 2px solid var(--ink); width: 100%; }
+    .event { font-size: 12px; }
+  }
+  @media (max-width: 420px) {
+    .star img { border-width: 4px; }
+    .orn img { border-width: 2px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .snow { display: none; }
+    .bulb, .bulb2, .cursor { animation: none; }
+  }
+</style>
+</head>
+<body>
+
+<div class="snow" id="snow" aria-hidden="true"></div>
+
+<div class="page">
+  <header>
+    <div class="brand">ASYA · MIS-IT TEAM</div>
+    <div class="event">CHRISTMAS DECOR CHALLENGE 2026 — THEME: AI × RECYCLE</div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="prompt">&gt; boot holiday.exe --mode=festive</div>
+      <h1>Rebooting<br><span>Christmas.</span></h1>
+      <p class="tagline">Powered by AI. Built from what we almost threw away.</p>
+
+      <div class="countdown">
+        <div class="label">COUNTDOWN TO DEC 25</div>
+        <div class="cd-grid" role="timer" aria-live="off">
+          <div class="cd-card"><div class="cd-num" id="cd-days">00</div><div class="cd-unit">DAYS</div></div>
+          <div class="cd-card"><div class="cd-num" id="cd-hours">00</div><div class="cd-unit">HOURS</div></div>
+          <div class="cd-card"><div class="cd-num" id="cd-mins">00</div><div class="cd-unit">MINS</div></div>
+          <div class="cd-card"><div class="cd-num" id="cd-secs">00</div><div class="cd-unit">SECS</div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="tree-col">
+      <div class="tree">
+        <!-- Manager: the star of the tree -->
+        <div class="star">
+          <img src="images/manager.png" alt="Our manager, the star of the tree">
+          <div class="star-tag">★ VON</div>
+        </div>
+
+        <svg viewBox="0 0 520 480" role="img" aria-label="Christmas tree drawn as a circuit board, topped with our manager's photo, with team photos as ornaments">
+          <g stroke="#5CC2B3" stroke-width="4" stroke-linecap="round" fill="none">
+            <line x1="260" y1="70" x2="260" y2="420"/>
+            <line x1="210" y1="120" x2="310" y2="120"/><line x1="210" y1="120" x2="210" y2="146"/><line x1="310" y1="120" x2="310" y2="146"/>
+            <line x1="165" y1="190" x2="355" y2="190"/><line x1="165" y1="190" x2="165" y2="216"/><line x1="355" y1="190" x2="355" y2="216"/>
+            <line x1="120" y1="260" x2="400" y2="260"/><line x1="120" y1="260" x2="120" y2="286"/><line x1="400" y1="260" x2="400" y2="286"/>
+            <line x1="75" y1="330" x2="445" y2="330"/><line x1="75" y1="330" x2="75" y2="356"/><line x1="445" y1="330" x2="445" y2="356"/>
+            <line x1="30" y1="400" x2="490" y2="400"/><line x1="30" y1="400" x2="30" y2="426"/><line x1="490" y1="400" x2="490" y2="426"/>
+          </g>
+          <g fill="#5CC2B3">
+            <circle cx="235" cy="120" r="5"/><circle cx="285" cy="120" r="5"/>
+            <circle cx="212" cy="190" r="5"/><circle cx="308" cy="190" r="5"/>
+            <circle cx="190" cy="260" r="5"/><circle cx="330" cy="260" r="5"/>
+            <circle cx="167" cy="330" r="5"/><circle cx="353" cy="330" r="5"/>
+            <circle cx="145" cy="400" r="5"/><circle cx="375" cy="400" r="5"/>
+          </g>
+          <circle class="bulb" cx="210" cy="156" r="11" fill="#D9574A"/>
+          <circle class="bulb2" cx="310" cy="156" r="11" fill="#F2B33D"/>
+          <rect x="200" y="420" width="120" height="50" rx="4" fill="#D8B98C"/>
+          <text x="260" y="451" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="15" font-weight="700" fill="#2A1E12">RECYCLED</text>
+        </svg>
+
+        <!-- Team ornaments (positions are % of the tree box, so they scale with it) -->
+        <div class="orn l red" style="left: 25.58%; top: 47.6%;"><img src="images/gerlie.png" alt="Gerlie"><span class="name">GERLIE</span></div>
+        <div class="orn r"     style="left: 62.26%; top: 47.6%;"><img src="images/marco.png"  alt="Marco"><span class="name">MARCO</span></div>
+        <div class="orn l"     style="left: 16.98%; top: 60.4%;"><img src="images/poy.png"    alt="Poy"><span class="name">POY</span></div>
+        <div class="orn r red" style="left: 70.86%; top: 60.4%;"><img src="images/gelo.png"   alt="Gelo"><span class="name">GELO</span></div>
+        <div class="orn l red" style="left: 8.39%;  top: 73.4%;"><img src="images/carlo.png"  alt="Carlo"><span class="name">CARLO</span></div>
+        <div class="orn r"     style="left: 79.45%; top: 73.4%;"><img src="images/bong.png"   alt="Bong"><span class="name">BONG</span></div>
+        <div class="orn l"     style="left: -0.21%; top: 86.2%;"><img src="images/jc.png"     alt="JC"><span class="name">JC</span></div>
+        <div class="orn r red" style="left: 88.05%; top: 86.2%;"><img src="images/julie.png"  alt="Julie"><span class="name">JULIE</span></div>
+      </div>
+
+      <div class="elf">
+        <div class="label">AI ELF SAYS:</div>
+        <div class="elf-msg"><span id="elf-text">Generating holiday cheer... 100% complete.</span><span class="cursor" aria-hidden="true">▌</span></div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="made-title">Our decor is made from</div>
+    <div class="materials">
+      <div class="material">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#2A1E12" stroke-width="1.6" aria-hidden="true"><path d="M4 20c0-6 6-4 8-8s-2-8 4-8"/><rect x="15" y="2" width="6" height="5" rx="1"/><rect x="2" y="18" width="5" height="4" rx="1"/></svg>
+        Old LAN cables
+      </div>
+      <div class="material">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#2A1E12" stroke-width="1.6" aria-hidden="true"><path d="M6 2h9l4 4v16H6z"/><path d="M15 2v4h4"/><path d="M9 11h7M9 14h7M9 17h4"/></svg>
+        Used A3 papers from Archi
+      </div>
+      <div class="material">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#2A1E12" stroke-width="1.6" aria-hidden="true"><path d="M3 8l9-5 9 5v9l-9 5-9-5z"/><path d="M3 8l9 5 9-5M12 13v9"/></svg>
+        Cardboard boxes
+      </div>
+    </div>
+    <div class="stat">
+      <div class="stat-num">[888] items</div>
+      <div class="stat-sub">saved from the bin · Reduce · Reuse · Reboot</div>
+    </div>
+  </footer>
+</div>
+
+<script>
+  // ---------- Snow ----------
+  (function () {
+    var snow = document.getElementById('snow');
+    for (var i = 0; i < 28; i++) {
+      var f = document.createElement('div');
+      var size = 4 + (i % 4) * 2;
+      f.className = 'flake';
+      f.style.left = ((i * 37) % 100) + '%';
+      f.style.width = f.style.height = size + 'px';
+      f.style.animationDuration = (9 + (i % 5) * 3) + 's';
+      f.style.animationDelay = '-' + ((i * 1.7) % 14).toFixed(1) + 's';
+      snow.appendChild(f);
+    }
+  })();
+
+  // ---------- Countdown to the next Dec 25 ----------
+  function nextChristmas(now) {
+    var y = now.getFullYear();
+    var xmas = new Date(y, 11, 25);
+    var dayAfter = new Date(y, 11, 26);
+    if (now >= dayAfter) xmas = new Date(y + 1, 11, 25);
+    return xmas;
+  }
+  function pad(n) { return String(n).padStart(2, '0'); }
+  function tick() {
+    var now = new Date();
+    var s = Math.max(0, Math.floor((nextChristmas(now) - now) / 1000));
+    var d = Math.floor(s / 86400); s -= d * 86400;
+    var h = Math.floor(s / 3600);  s -= h * 3600;
+    var m = Math.floor(s / 60);    s -= m * 60;
+    document.getElementById('cd-days').textContent = pad(d);
+    document.getElementById('cd-hours').textContent = pad(h);
+    document.getElementById('cd-mins').textContent = pad(m);
+    document.getElementById('cd-secs').textContent = pad(s);
+  }
+  tick();
+  setInterval(tick, 1000);
+
+  // ---------- AI Elf messages (rotate every 6 seconds) ----------
+  var messages = [
+    'Generating holiday cheer... 100% complete.',
+    'Fun fact: this decor used to be LAN cables, A3 plots and boxes.',
+    'I was trained on zero cookies. Please send cookies.',
+    'Prompt: "make it festive." Output: everything you see here.',
+    'Before the break: unplug your chargers. The planet says thanks.',
+    'Reduce. Reuse. Reboot. Merry Christmas, ASYA!'
+  ];
+  var msgIndex = 0;
+  setInterval(function () {
+    msgIndex = (msgIndex + 1) % messages.length;
+    document.getElementById('elf-text').textContent = messages[msgIndex];
+  }, 6000);
+</script>
+</body>
+</html>
